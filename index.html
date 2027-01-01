@@ -173,8 +173,9 @@ main{justify-content:space-between}
       <ul class="daftar" id="cara" hidden>
         <li data-hp="Android">Tunggu 30 detik <small>Chrome sedang menyiapkannya. Biarkan halaman ini terbuka sampai tombolnya jadi <b>Pasang sekarang</b>.</small></li>
         <li data-hp="Android">Atau lewat menu Chrome <small>Tekan titik tiga di kanan atas, <b>Instal dan buat pintasan</b>, lalu <b>Instal</b>. Di Chrome lama namanya <b>Tambahkan ke layar utama</b>.</small></li>
-        <li data-hp="iPhone">iPhone <small>Tekan tombol <b>Bagikan</b>, <b>Tambahkan ke Layar Utama</b>, lalu <b>Tambahkan</b>.</small></li>
-        <li>Menunya tidak ada? <small>Mungkin halaman ini terbuka di dalam WhatsApp. Buka dulu di Chrome.</small></li>
+        <li data-hp="iPhone">Lewat Safari <small>Tekan <b>Bagikan</b>, gulir ke bawah, pilih <b>Tambah ke Layar Utama</b>. Biarkan <b>Buka sebagai App Web</b> menyala, lalu <b>Tambah</b>.</small></li>
+        <li data-hp="iPhone">Bagikan tidak kelihatan? <small>Ada di dalam tombol menu di sebelah alamat web. Kalau halaman ini terbuka di dalam WhatsApp, buka dulu di Safari.</small></li>
+        <li data-hp="Android">Menunya tidak ada? <small>Mungkin halaman ini terbuka di dalam WhatsApp. Buka dulu di Chrome.</small></li>
       </ul>
       <button class="kedua" id="bBuka">Buka form saja</button>
     </div>
@@ -245,7 +246,7 @@ $('lLink').onsubmit = function (e) {
   g.textContent = m ? 'Itu link uji coba yang berakhiran /dev. Pakai yang berakhiran /exec.' : 'Link belum benar. Salin link aplikasi web yang berakhiran /exec.';
   g.hidden = false;
 };
-[].forEach.call(document.querySelectorAll('[data-hp]'), function (x) { x.hidden = !!hp && x.dataset.hp !== hp; });
+[].forEach.call(document.querySelectorAll('[data-hp]'), function (x) { if (hp && x.dataset.hp !== hp) x.remove(); });
 $('arakMuat').innerHTML = '<div>' + Array(16).join('<svg><use href="#gelas"/></svg>') + '</div>';
 
 if (navigator.standalone || matchMedia('(display-mode: standalone)').matches) buka(); else tampil('lPasang');
